@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Genius AI</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4ff;
+  color: #263454;
+  text-align: center;
+  margin: 0;
+}
+header {
+  background: linear-gradient(120deg,#397fe9,#7956db);
+  color: white;
+  padding: 28px 15px;
+}
+main {max-width: 750px; margin: 25px auto; padding: 15px}
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: 0 4px 15px #00000010;
+}
+button {
+  background: #397fe9;
+  color: white;
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 12px;
+  margin: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover {background:#244fae}
+#result {font-weight:bold; margin:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🚀 Little Genius AI</h1>
+  <p>Learn • Play • Explore • Discover</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Welcome, Superstar! 🌟</h2>
+    <p>Your amazing learning adventure starts here.</p>
+  </div>
+  <div class="card">
+    <h2>🚀 Maths Galaxy</h2>
+    <p>What is 7 × 8?</p>
+    <button onclick="answer(54)">54</button>
+    <button onclick="answer(56)">56</button>
+    <button onclick="answer(64)">64</button>
+    <p id="result"></p>
+  </div>
+  <div class="card">
+    <h2>📚 English Kingdom</h2>
+    <p>Which word describes a noun?</p>
+    <button onclick="english('verb')">Verb</button>
+    <button onclick="english('adjective')">Adjective</button>
+    <button onclick="english('noun')">Noun</button>
+    <p id="englishResult"></p>
+  </div>
+  <div class="card">
+    <h2>🤖 Meet Buddy</h2>
+    <p>Hello! I'm Buddy, your learning friend.</p>
+    <p>Keep asking questions and stay curious!</p>
+  </div>
+</main>
+<script>
+function answer(n) {
+ document.getElementById("result").textContent =
+ n === 56 ? "🌟 Brilliant! You got it!" : "Good try! Have another go!";
+}
+function english(w) {
+ document.getElementById("englishResult").textContent =
+ w === "adjective" ? "🎉 Fantastic! An adjective describes a noun!" : "Good try! Think about describing words.";
+}
+</script>
+</body>
+</html>

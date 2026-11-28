@@ -6,81 +6,173 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Genius AI</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f0f4ff;
-  color: #263454;
-  text-align: center;
-  margin: 0;
-}
-header {
-  background: linear-gradient(120deg,#397fe9,#7956db);
-  color: white;
-  padding: 28px 15px;
-}
-main {max-width: 750px; margin: 25px auto; padding: 15px}
-.card {
-  background: white;
-  border-radius: 18px;
-  padding: 22px;
-  margin: 18px 0;
-  box-shadow: 0 4px 15px #00000010;
-}
-button {
-  background: #397fe9;
-  color: white;
-  border: 0;
-  padding: 13px 20px;
-  border-radius: 12px;
-  margin: 6px;
-  font-size: 16px;
-  cursor: pointer;
-}
-button:hover {background:#244fae}
-#result {font-weight:bold; margin:15px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f3ff;color:#263454}
+header{background:linear-gradient(120deg,#397fe9,#7956db);color:white;padding:30px 18px;text-align:center}
+header h1{font-size:32px;margin:5px}
+header p{margin:8px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:15px;background:white;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0001}
+nav a{color:#5142ad;text-decoration:none;font-weight:bold;padding:8px}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.welcome{background:linear-gradient(120deg,#fff0c7,#ffe3ed);border-radius:24px;padding:30px;text-align:center;margin-bottom:22px}
+.welcome h2{font-size:27px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:22px}
+.stat,.card{background:white;border-radius:20px;padding:22px;box-shadow:0 4px 15px #0000000c}
+.stat{text-align:center}
+.stat strong{display:block;font-size:27px;color:#7254d5;margin:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card h2{margin-top:5px}
+.card p{line-height:1.6}
+.math{border-top:6px solid #397fe9}
+.english{border-top:6px solid #ef9b48}
+.buddy{border-top:6px solid #a36be8}
+button{background:#397fe9;color:white;border:0;padding:12px 17px;border-radius:12px;margin:5px;font-size:15px;cursor:pointer}
+button:hover{filter:brightness(.9)}
+.option{background:#eeeaff;color:#493b9d}
+.result{font-weight:bold;min-height:26px;margin-top:12px}
+.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:#8b65e8;transition:.3s}
+footer{text-align:center;padding:25px;color:#777}
+input{padding:12px;border:1px solid #ddd;border-radius:10px;width:100%;margin:8px 0}
 </style>
 </head>
 <body>
 <header>
-  <h1>🚀 Little Genius AI</h1>
-  <p>Learn • Play • Explore • Discover</p>
+<h1>🚀 Little Genius AI</h1>
+<p>Learn • Play • Explore • Discover</p>
 </header>
+
+<nav>
+<a href="#home">🏠 Home</a>
+<a href="#maths">🚀 Maths</a>
+<a href="#english">📚 English</a>
+<a href="#buddy">🤖 Buddy</a>
+</nav>
+
 <main>
-  <div class="card">
-    <h2>Welcome, Superstar! 🌟</h2>
-    <p>Your amazing learning adventure starts here.</p>
-  </div>
-  <div class="card">
-    <h2>🚀 Maths Galaxy</h2>
-    <p>What is 7 × 8?</p>
-    <button onclick="answer(54)">54</button>
-    <button onclick="answer(56)">56</button>
-    <button onclick="answer(64)">64</button>
-    <p id="result"></p>
-  </div>
-  <div class="card">
-    <h2>📚 English Kingdom</h2>
-    <p>Which word describes a noun?</p>
-    <button onclick="english('verb')">Verb</button>
-    <button onclick="english('adjective')">Adjective</button>
-    <button onclick="english('noun')">Noun</button>
-    <p id="englishResult"></p>
-  </div>
-  <div class="card">
-    <h2>🤖 Meet Buddy</h2>
-    <p>Hello! I'm Buddy, your learning friend.</p>
-    <p>Keep asking questions and stay curious!</p>
-  </div>
+<section class="welcome" id="home">
+<h2>🌟 Welcome, Superstar!</h2>
+<p>Your learning adventure starts here. Play games, earn stars and become a Little Genius!</p>
+<h3>Ready to learn something amazing today?</h3>
+</section>
+
+<section class="stats">
+<div class="stat">⭐<strong id="stars">0</strong>Stars earned</div>
+<div class="stat">🏆<strong id="points">0</strong>Points</div>
+<div class="stat">🎯<strong id="done">0</strong>Correct answers</div>
+</section>
+
+<section class="card">
+<h2>📊 My Learning Journey</h2>
+<p>Keep learning to fill your progress bar!</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="progressText">Your adventure is just beginning!</p>
+</section>
+
+<div class="grid" style="margin-top:22px">
+<section class="card math" id="maths">
+<h2>🚀 Maths Galaxy</h2>
+<p>Explore numbers and become a Maths Superstar!</p>
+<h3 id="mathQuestion">What is 7 × 8?</h3>
+<div id="mathOptions"></div>
+<p class="result" id="mathResult"></p>
+<button onclick="newMath()">Next question ➜</button>
+</section>
+
+<section class="card english" id="english">
+<h2>📚 English Kingdom</h2>
+<p>Test your spelling and grammar skills!</p>
+<h3 id="englishQuestion">Which word is an adjective?</h3>
+<div id="englishOptions"></div>
+<p class="result" id="englishResult"></p>
+<button onclick="newEnglish()">Next question ➜</button>
+</section>
+</div>
+
+<section class="card buddy" id="buddy" style="margin-top:20px;text-align:center">
+<h2>🤖 Meet Buddy!</h2>
+<h1 style="font-size:55px">🤖</h1>
+<p>Hello Superstar! I'm Buddy, your friendly learning companion.</p>
+<p>Choose a question and I'll give you a little learning tip!</p>
+<input id="buddyInput" placeholder="Ask Buddy a learning question...">
+<button onclick="askBuddy()">Ask Buddy ✨</button>
+<p class="result" id="buddyResult"></p>
+</section>
+
 </main>
+<footer>
+<p>🚀 Little Genius AI</p>
+<p>Big dreams start with little steps! 🌟</p>
+</footer>
+
 <script>
-function answer(n) {
- document.getElementById("result").textContent =
- n === 56 ? "🌟 Brilliant! You got it!" : "Good try! Have another go!";
+let stars=0,points=0,done=0;
+function update(){
+document.getElementById("stars").textContent=stars;
+document.getElementById("points").textContent=points;
+document.getElementById("done").textContent=done;
+document.getElementById("bar").style.width=Math.min(done*10,100)+"%";
+document.getElementById("progressText").textContent=done+" correct answers completed!";
 }
-function english(w) {
- document.getElementById("englishResult").textContent =
- w === "adjective" ? "🎉 Fantastic! An adjective describes a noun!" : "Good try! Think about describing words.";
+function reward(result){
+if(result){
+stars++;points+=10;done++;update();
 }
+}
+const maths=[
+{q:"What is 7 × 8?",o:[54,56,64],a:56},
+{q:"What is 25 + 17?",o:[40,42,45],a:42},
+{q:"What is 81 ÷ 9?",o:[8,9,10],a:9},
+{q:"What is 12 × 5?",o:[50,60,70],a:60},
+{q:"What is 100 - 36?",o:[64,66,74],a:64},
+{q:"What is 9 × 9?",o:[72,81,99],a:81}
+];
+const english=[
+{q:"Which word is an adjective?",o:["Beautiful","Run","Table"],a:"Beautiful"},
+{q:"Which word is a verb?",o:["Happy","Jump","Blue"],a:"Jump"},
+{q:"Choose the correct spelling.",o:["Frend","Friend","Freind"],a:"Friend"},
+{q:"What is the plural of child?",o:["Childs","Children","Childes"],a:"Children"},
+{q:"Which is a noun?",o:["Quickly","Happiness","Run"],a:"Happiness"},
+{q:"Choose the correct word: I ___ happy.",o:["am","is","are"],a:"am"}
+];
+let mi=0,ei=0;
+function showMath(){
+let q=maths[mi];
+document.getElementById("mathQuestion").textContent=q.q;
+document.getElementById("mathResult").textContent="";
+document.getElementById("mathOptions").innerHTML="";
+q.o.forEach(n=>{
+let b=document.createElement("button");b.className="option";b.textContent=n;
+b.onclick=()=>{let ok=n===q.a;document.getElementById("mathResult").textContent=ok?"🌟 Brilliant! Correct answer! +10 points":"Good try! The correct answer is "+q.a+". Keep practising!";
+if(ok)reward(true);};
+document.getElementById("mathOptions").appendChild(b);
+});
+}
+function newMath(){mi=(mi+1)%maths.length;showMath();}
+function showEnglish(){
+let q=english[ei];
+document.getElementById("englishQuestion").textContent=q.q;
+document.getElementById("englishResult").textContent="";
+document.getElementById("englishOptions").innerHTML="";
+q.o.forEach(n=>{
+let b=document.createElement("button");b.className="option";b.textContent=n;
+b.onclick=()=>{let ok=n===q.a;document.getElementById("englishResult").textContent=ok?"🎉 Fantastic! Correct answer! +10 points":"Good try! The correct answer is "+q.a+". Try again!";
+if(ok)reward(true);};
+document.getElementById("englishOptions").appendChild(b);
+});
+}
+function newEnglish(){ei=(ei+1)%english.length;showEnglish();}
+function askBuddy(){
+let q=document.getElementById("buddyInput").value.toLowerCase();
+let reply="That's a great question! Keep exploring and practising. You're doing brilliantly! 🌟";
+if(q.includes("math")||q.includes("multiply"))reply="Maths tip: Multiplication is repeated addition. For example, 3 × 4 means 4 + 4 + 4 = 12!";
+else if(q.includes("noun"))reply="A noun is a naming word. It names a person, place, animal or thing. Examples: teacher, school, cat and book.";
+else if(q.includes("verb"))reply="A verb is an action or doing word. Examples: run, jump, read and write!";
+else if(q.includes("adjective"))reply="An adjective describes a noun. Examples: beautiful flower, happy child and big house!";
+else if(q.includes("spell"))reply="Spelling tip: Break a long word into smaller parts and say each part slowly!";
+document.getElementById("buddyResult").textContent=reply;
+}
+showMath();showEnglish();update();
 </script>
 </body>
 </html>
